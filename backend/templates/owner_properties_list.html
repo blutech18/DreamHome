@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}My Properties - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>My Properties</h2>
+    <a class="btn" href="{{ url_for('owner.properties_add') }}">Post New Property</a>
+</div>
+
+{% if properties %}
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Posted</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prop in properties %}
+            <tr>
+                <td>{{ prop.property_id }}</td>
+                <td><strong>{{ prop.title }}</strong></td>
+                <td>{{ prop.property_type|title if prop.property_type else '-' }} / {{ prop.listing_type|title }}</td>
+                <td>₱{{ "{:,.2f}".format(prop.price) }}</td>
+                <td><span class="badge badge-{{ prop.status }}">{{ prop.status|title }}</span></td>
+                <td>{{ prop.date_posted.strftime('%Y-%m-%d') if prop.date_posted else '-' }}</td>
+                <td>
+                    <a href="{{ url_for('owner.properties_edit', property_id=prop.property_id) }}" class="btn btn-sm">Edit</a>
+                    <form method="post" action="{{ url_for('owner.properties_delete', property_id=prop.property_id) }}" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this property?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <h3>No properties found</h3>
+    <p>Start by posting your first property.</p>
+    <a class="btn mt-20" href="{{ url_for('owner.properties_add') }}">Post Property</a>
+</div>
+{% endif %}
+{% endblock %}
+

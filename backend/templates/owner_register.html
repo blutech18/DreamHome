@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Property Owner Registration - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="login-page-wrapper">
+  <div class="login-grid">
+    <!-- Left Side: Title and Information -->
+    <div class="login-left">
+      <div class="login-card login-card-left">
+        <h1 class="login-title">DreamHomeCDO</h1>
+        <p class="login-subtitle">List Your Property Today</p>
+        <div class="login-info">
+          <p>Join our network of property owners and reach thousands of potential buyers and renters.</p>
+          <ul class="login-features">
+            <li>Post unlimited properties</li>
+            <li>Track your property views</li>
+            <li>Communicate with interested buyers</li>
+            <li>Easy property management</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Registration Form -->
+    <div class="login-right">
+      <div class="login-card login-card-right">
+        <h2>Property Owner Registration</h2>
+        <p class="login-form-subtitle">Create an account to post your properties</p>
+        
+        <form method="POST" class="login-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label>First Name *</label>
+              <input type="text" name="first_name" placeholder="John" required autofocus>
+            </div>
+            <div class="form-field">
+              <label>Last Name *</label>
+              <input type="text" name="last_name" placeholder="Doe" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label>Middle Name (Optional)</label>
+              <input type="text" name="middle_name" placeholder="Middle name">
+            </div>
+            <div class="form-field">
+              <label>Contact Number *</label>
+              <input type="tel" name="contact_number" placeholder="+63 XXX XXX XXXX" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label>Email Address *</label>
+              <input type="email" name="email" placeholder="your.email@example.com" required>
+            </div>
+            <div class="form-field">
+              <label>Password *</label>
+              <input type="password" name="password" placeholder="Create a secure password" required>
+            </div>
+          </div>
+
+          <div class="form-row" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="form-field" style="grid-column: 1 / -1; width: 100%;">
+              <label>Branch *</label>
+              <select name="branch_key" required style="width: 100%; box-sizing: border-box;">
+                <option value="">Select branch...</option>
+                {% for branch in branches %}
+                <option value="{{ branch.branch_key }}">{{ branch.branch_name }} ({{ branch.branch_key }})</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn login-btn">Register as Owner</button>
+        </form>
+
+        <div class="login-links">
+          <p>
+            Already registered? <a href="{{ url_for('user.login') }}" class="login-link">Login here</a>
+          </p>
+          <p>
+            Just want to browse? <a href="{{ url_for('user.register') }}" class="login-link">Register as Customer</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

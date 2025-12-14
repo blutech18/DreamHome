@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Owner Dashboard - DreamHomeCDO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Property Owner Dashboard</h2>
+    <p style="color: #666; margin-top: 5px;">
+        Welcome back, {{ session.owner_name or 'Owner' }}! 
+        Here's an overview of your properties.
+    </p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="dashboard-stats">
+    <div class="stat-card stat-card-primary">
+        <div class="stat-icon"></div>
+        <div class="stat-content">
+            <div class="stat-value">{{ properties_count }}</div>
+            <div class="stat-label">Total Properties</div>
+        </div>
+    </div>
+    <div class="stat-card stat-card-success">
+        <div class="stat-icon"></div>
+        <div class="stat-content">
+            <div class="stat-value">{{ available_count }}</div>
+            <div class="stat-label">Available</div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Grid -->
+<div class="dashboard-grid">
+    <!-- Quick Actions -->
+    <div class="dashboard-card">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions">
+            <a href="{{ url_for('owner.properties_add') }}" class="action-btn">
+                <span class="action-icon"></span>
+                <div class="action-content">
+                    <div class="action-title">Post New Property</div>
+                    <div class="action-desc">Add a new property listing</div>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+            <a href="{{ url_for('owner.properties_list') }}" class="action-btn">
+                <span class="action-icon"></span>
+                <div class="action-content">
+                    <div class="action-title">Manage Properties</div>
+                    <div class="action-desc">View and edit your properties</div>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Properties -->
+    <div class="dashboard-card">
+        <h3>Recent Properties</h3>
+        {% if recent_properties %}
+        <div class="recent-list">
+            {% for prop in recent_properties %}
+            <div class="recent-item">
+                <div class="recent-main">
+                    <strong>{{ prop.title }}</strong>
+                    <span class="recent-meta">₱{{ "{:,.2f}".format(prop.price) }} - {{ prop.listing_type|title }}</span>
+                </div>
+                <div class="recent-status">
+                    <span class="badge badge-{{ prop.status }}">{{ prop.status|title }}</span>
+                </div>
+                <div class="recent-actions">
+                    <a href="{{ url_for('owner.properties_edit', property_id=prop.property_id) }}" class="btn btn-sm">Edit</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <a href="{{ url_for('owner.properties_list') }}" class="btn btn-sm">View All Properties →</a>
+        {% else %}
+        <div class="empty-state">
+            <p>No properties yet. Post your first property to get started.</p>
+            <a href="{{ url_for('owner.properties_add') }}" class="btn mt-20">Post Property</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
